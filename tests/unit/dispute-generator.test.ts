@@ -29,13 +29,13 @@ describe('DisputeLetterGenerator', () => {
 
     const result = generator.generateLetter(request);
 
-    expect(result).toBeDefined();
     expect(result.letterPlaintext).toContain('Alex Morgan');
     expect(result.letterPlaintext).toContain('Apex Residential LLC');
     expect(result.letterPlaintext).toContain('Cal. Civ. Code § 1950.5(c)');
     expect(result.letterPlaintext).toContain('Reduce deposit to one month rent.');
-    expect(result.statutesCited).toContain('Cal. Civ. Code § 1950.5(c)');
+    expect(result.statutesCited).toEqual(['Cal. Civ. Code § 1950.5(c)']);
     expect(result.letterPlaintext).toContain('Proposed Lease Provisions');
+    expect(result.letterMarkdown).toContain('### RE: Proposed Lease Provisions Requiring Statutory Compliance');
   });
 
   it('generates tenancy dispute notice for active leases with reservation of rights', () => {
@@ -62,10 +62,11 @@ describe('DisputeLetterGenerator', () => {
 
     const result = generator.generateLetter(request);
 
-    expect(result).toBeDefined();
     expect(result.letterPlaintext).toContain('Jordan Lee');
     expect(result.letterPlaintext).toContain('N.Y. Real Prop. Law § 238-a(2)');
+    expect(result.statutesCited).toEqual(['N.Y. Real Prop. Law § 238-a(2)']);
     expect(result.letterPlaintext).toContain('Formal Notice of Unenforceable Lease Provision(s)');
+    expect(result.letterMarkdown).toContain('### RE: Formal Notice of Unenforceable Lease Provision(s)');
     expect(result.letterPlaintext).toContain('Reservation of Rights');
     expect(result.letterPlaintext).toContain('without waiver of any statutory');
   });
